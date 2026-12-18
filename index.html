@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Manus Xmas QR: your link, grown into a tree</title>
+  <meta name="description" content="Paste a link and watch its QR code grow into a 3D ASCII Christmas tree. Look straight down and it scans again. A Manus Christmas experiment." />
+  <meta name="theme-color" content="#0B0B0E" />
+  <meta property="og:title" content="Manus Xmas QR" />
+  <meta property="og:description" content="Your link, grown into a Christmas tree. Look down and it scans." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600&display=swap" />
+</head>
+<body>
+  <main class="app">
+    <button id="stage" class="stage" type="button" aria-label="Pick a tree to grow it from your QR code">
+      <canvas id="scene" aria-hidden="true"></canvas>
+    </button>
+
+    <a class="brand" href="./" aria-label="Manus Xmas QR home">
+      <svg class="brand-mark" width="26" height="26" viewBox="0 0 11 11" aria-hidden="true">
+        <path fill="#F4C152" d="M5 0h1v11H5zM0 5h11v1H0zM2 2h1v1H2zM3 3h1v1H3zM8 2h1v1H8zM7 3h1v1H7zM2 8h1v1H2zM3 7h1v1H3zM8 8h1v1H8zM7 7h1v1H7zM4 1h3v1H4zM4 9h3v1H4zM1 4h1v3H1zM9 4h1v3H9z"/>
+      </svg>
+      <span class="brand-word"><b>manus</b><i>xmas qr</i></span>
+    </a>
+
+    <p id="hint" class="hint" aria-live="polite">Pick a tree to grow it from your QR code</p>
+
+    <aside class="panel" aria-label="Controls">
+      <div class="url-row">
+        <label for="url" class="sr-only">Your link</label>
+        <input id="url" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="Paste a link, e.g. manus.im" />
+        <button id="share" class="share-btn" type="button" aria-label="Share" aria-haspopup="menu" aria-expanded="false" aria-controls="menu">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+        </button>
+        <div id="menu" class="menu" role="menu" hidden>
+          <button type="button" role="menuitem" data-action="copy">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+            Copy link
+          </button>
+          <button type="button" role="menuitem" data-action="download">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+            Download QR
+          </button>
+          <div class="menu-sep" role="separator"></div>
+          <button type="button" role="menuitem" data-action="x">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            Share on X
+          </button>
+          <button type="button" role="menuitem" data-action="facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>
+            Share on Facebook
+          </button>
+          <button type="button" role="menuitem" data-action="whatsapp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-3.9A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c.3 1.9 2.5 4.3 4.6 4.9l1.1-1.1 1.8.9c-.2 1-1 1.7-2 1.6-3-.3-6.3-3.6-6.5-6.5-.1-1 .6-1.8 1.6-2l.9 1.8z"/></svg>
+            Share on WhatsApp
+          </button>
+        </div>
+      </div>
+
+      <div class="section-label">Tree</div>
+      <div id="trees" class="trees" role="group" aria-label="Tree style"></div>
+
+      <div class="toggles">
+        <label class="switch"><input id="snow" type="checkbox" checked /><span class="track"></span>Snow</label>
+        <span id="tree-name" class="tree-name">Pick a tree</span>
+        <label class="switch"><input id="baubles" type="checkbox" checked /><span class="track"></span>Baubles</label>
+      </div>
+
+      <div class="credits">
+        <span>Made with <a href="https://manus.im" target="_blank" rel="noopener">Manus</a></span>
+        <a class="try" href="https://manus.im" target="_blank" rel="noopener"><span class="try-dot"></span><span class="try-label">Try Manus</span></a>
+      </div>
+    </aside>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
