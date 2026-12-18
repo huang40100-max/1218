@@ -11,7 +11,7 @@ import { draw, easeInOut, getCloud } from './engine';
 import { toQRText } from './qr';
 import { PLAIN, STYLES, STYLE_ORDER, type TreeStyle } from './styles';
 
-const DEFAULT_LINK = 'UNIQLO';
+const DEFAULT_LINK = 'https://www.uniqlo.com/tw/zh_TW/';
 const TILT = 1.0; // seconds for the tree <-> QR camera move
 const BUILD = 1.5; // seconds for the code to assemble
 const GROW = 2.0; // seconds for a tree to grow
@@ -21,7 +21,6 @@ const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as 
 const canvas = $<HTMLCanvasElement>('scene');
 const stage = $<HTMLButtonElement>('stage');
 const hint = $<HTMLParagraphElement>('hint');
-const urlInput = $<HTMLInputElement>('url');
 const shareBtn = $<HTMLButtonElement>('share');
 const menu = $<HTMLDivElement>('menu');
 const toast = $<HTMLDivElement>('toast');
@@ -36,7 +35,7 @@ const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').mat
 const params = new URLSearchParams(location.search);
 const initialTree = params.get('tree');
 const state = {
-  link: params.get('link')?.trim() || DEFAULT_LINK,
+  link: DEFAULT_LINK,
   tree: initialTree && STYLES[initialTree] ? initialTree : (null as string | null),
   view: 'tree' as 'tree' | 'qr',
   snow: true,
@@ -48,8 +47,6 @@ const anim = {
   build: reduceMotion ? 1 : 0,
   grow: state.tree ? (reduceMotion ? 1 : 0) : 0,
 };
-
-urlInput.value = state.link === DEFAULT_LINK ? '' : state.link;
 
 const currentStyle = (): TreeStyle => (state.tree ? STYLES[state.tree] : PLAIN);
 
@@ -89,7 +86,6 @@ function syncUI() {
 
 function writeURL() {
   const p = new URLSearchParams();
-  if (state.link !== DEFAULT_LINK) p.set('link', state.link);
   if (state.tree) p.set('tree', state.tree);
   const q = p.toString();
   try {
@@ -117,22 +113,6 @@ stage.addEventListener('click', () => {
   }
   state.view = state.view === 'qr' ? 'tree' : 'qr';
   syncUI();
-});
-
-let debounce = 0;
-urlInput.addEventListener('input', () => {
-  clearTimeout(debounce);
-  debounce = window.setTimeout(() => {
-    const clean = urlInput.value.trim() || DEFAULT_LINK; // a cleared box falls back to the default link
-    if (clean === state.link) return;
-    state.link = clean;
-    anim.build = reduceMotion ? 1 : 0; // the new code assembles again
-    writeURL();
-    syncUI();
-  }, 450);
-});
-urlInput.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') urlInput.blur();
 });
 
 snowBox.addEventListener('change', () => { state.snow = snowBox.checked; });

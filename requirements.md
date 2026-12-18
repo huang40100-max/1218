@@ -3,7 +3,8 @@
 ## 品牌與 QR 預設內容
 
 - 品牌名稱與頁首識別為 `UNIQLO`，搭配 LifeWear 冬季活動語氣。
-- 初始 QR 內容使用 `UNIQLO`，使用者仍可在輸入框替換為任意連結。
+- QR Code 永遠固定導向 `https://www.uniqlo.com/tw/zh_TW/`，不提供訪客輸入或替換目的地的功能。
+- 右側控制區需清楚顯示固定的 UNIQLO 活動頁目的地。
 - 保留原有 3D ASCII QR 樹的 URL 狀態同步、樹款切換、分享與 PNG 匯出能力。
 
 ## 活動賀詞
