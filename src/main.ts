@@ -11,7 +11,7 @@ import { draw, easeInOut, getCloud } from './engine';
 import { toQRText } from './qr';
 import { PLAIN, STYLES, STYLE_ORDER, type TreeStyle } from './styles';
 
-const DEFAULT_LINK = 'manus.im';
+const DEFAULT_LINK = 'UNIQLO';
 const TILT = 1.0; // seconds for the tree <-> QR camera move
 const BUILD = 1.5; // seconds for the code to assemble
 const GROW = 2.0; // seconds for a tree to grow
@@ -74,15 +74,15 @@ for (const key of STYLE_ORDER) {
 }
 
 function syncUI() {
-  treeName.textContent = state.tree ? STYLES[state.tree].label : 'Pick a tree';
+  treeName.textContent = state.tree ? STYLES[state.tree].label : '選擇樹款';
   treesBox.querySelectorAll<HTMLButtonElement>('.chip').forEach((c) => {
     c.setAttribute('aria-pressed', c.dataset.tree === state.tree ? 'true' : 'false');
   });
   const text = !state.tree
-    ? 'Pick a tree to grow it from your QR code'
+    ? '選擇樹款，讓您的 QR Code 生長成聖誕樹'
     : state.view === 'qr'
-      ? 'Tap to grow the tree back'
-      : 'Tap the tree to see its QR code';
+      ? '點擊畫面，讓聖誕樹回到 QR Code'
+      : '點擊聖誕樹，查看您的 QR Code';
   hint.textContent = text;
   stage.setAttribute('aria-label', text);
 }
@@ -161,7 +161,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 const shareURL = () => { writeURL(); return location.href; };
-const shareText = () => 'My link grew into a Christmas tree. Look straight down and it scans.';
+const shareText = () => '讓溫暖成為這個冬天最貼身的日常。UNIQLO 祝您聖誕快樂，佳節暖心！';
 
 let toastTimer = 0;
 function showToast(msg: string) {
@@ -178,21 +178,21 @@ function downloadQR() {
   c.width = size;
   c.height = size;
   const ctx = c.getContext('2d');
-  if (!ctx) { showToast('Download failed'); return; }
+  if (!ctx) { showToast('下載失敗'); return; }
   draw(ctx, size, size, getCloud(toQRText(state.link), currentStyle()), {
     cam: 0, yaw: 0, time: 0, build: 1, grow: 1, fs: 14, dpr: 1, fill: 1, cx: size / 2, areaW: size,
     snow: false, baubles: state.baubles, bloom: 0, sky: false,
   });
   c.toBlob((blob) => {
-    if (!blob) { showToast('Download failed'); return; }
+    if (!blob) { showToast('下載失敗'); return; }
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `manus-xmas-qr${state.tree ? '-' + state.tree : ''}.png`;
+    a.download = `uniqlo-lifewear-xmas-qr${state.tree ? '-' + state.tree : ''}.png`;
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    showToast('QR downloaded');
+    showToast('QR Code 已下載');
   }, 'image/png');
 }
 
@@ -203,22 +203,22 @@ menu.addEventListener('click', (e) => {
   switch (btn.dataset.action) {
     case 'copy':
       (navigator.clipboard ? navigator.clipboard.writeText(shareURL()) : Promise.reject(new Error('no clipboard')))
-        .then(() => showToast('Link copied'), () => showToast('Copy failed, use the address bar instead'));
+        .then(() => showToast('連結已複製'), () => showToast('複製失敗，請改用網址列'));
       break;
     case 'download':
       downloadQR();
       break;
     case 'x':
       window.open(`https://twitter.com/intent/tweet?url=${url}&text=${text}`, '_blank', 'noopener');
-      showToast('Opening X');
+      showToast('正在開啟 X');
       break;
     case 'facebook':
       window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank', 'noopener');
-      showToast('Opening Facebook');
+      showToast('正在開啟 Facebook');
       break;
     case 'whatsapp':
       window.open(`https://wa.me/?text=${text}%20${url}`, '_blank', 'noopener');
-      showToast('Opening WhatsApp');
+      showToast('正在開啟 WhatsApp');
       break;
   }
   closeMenu();

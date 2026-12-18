@@ -8,8 +8,8 @@
   --text: #EEEEF1;
   --muted: #A2A2AD;
   --dim: #8A8A95;
-  --accent: #D9383E;
-  --accent-text: #FF7A7E;
+  --accent: #FF0000;
+  --accent-text: #FF6565;
   --gold: #F4C152;
   --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --sans: Geist, Inter, system-ui, -apple-system, sans-serif;
@@ -35,6 +35,15 @@ html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
 .hint { position: absolute; left: 50%; top: 22px; transform: translateX(-50%); margin: 0; font-size: 12px; color: var(--muted);
   background: rgba(20, 20, 24, 0.85); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; white-space: nowrap; pointer-events: none;
   transition: color .2s; }
+
+/* UNIQLO LifeWear winter greeting */
+.greeting { position: absolute; left: 26px; bottom: 34px; z-index: 2; width: min(430px, calc(100% - 380px));
+  padding: 18px 20px 19px; border: 1px solid rgba(255, 0, 0, 0.38); border-left: 3px solid var(--accent);
+  border-radius: 0 17px 17px 0; background: rgba(14, 14, 17, 0.82); box-shadow: 0 16px 38px rgba(0, 0, 0, 0.32), 0 0 28px rgba(255, 0, 0, 0.06);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); pointer-events: none; }
+.greeting-kicker { margin-bottom: 10px; color: var(--accent-text); font: 600 10px/1 var(--mono); letter-spacing: 0.12em; }
+.greeting h1 { margin: 0 0 8px; color: var(--text); font: 500 20px/1.35 var(--sans); letter-spacing: -0.02em; }
+.greeting p { max-width: 38em; margin: 0; color: #C7C7CE; font: 400 13px/1.75 var(--sans); }
 
 /* Panel */
 .panel { position: absolute; top: 50%; right: 24px; transform: translateY(-50%); width: 336px; max-width: calc(100% - 32px); z-index: 3;
@@ -112,6 +121,10 @@ html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
   .brand svg { width: 20px; height: 20px; }
   .brand-word { font-size: 17px; gap: 6px; }
   .hint { top: 52px; font-size: 11px; padding: 5px 12px; }
+  .greeting { top: 86px; right: 16px; bottom: auto; left: 16px; width: auto; padding: 12px 14px 13px; border-radius: 0 13px 13px 0; }
+  .greeting-kicker { margin-bottom: 7px; font-size: 9px; }
+  .greeting h1 { margin-bottom: 4px; font-size: 16px; line-height: 1.35; }
+  .greeting p { font-size: 11px; line-height: 1.55; }
   .panel { position: relative; top: auto; right: auto; transform: none; width: auto; max-width: none; flex: 0 0 auto;
     margin: 0; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); gap: 12px;
     background: transparent; border: 0; border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
